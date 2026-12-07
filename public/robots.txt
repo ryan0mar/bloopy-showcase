@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /g/
+Disallow: /send/preview/
+Disallow: /send/betal/
+Disallow: /suksess
+
+Sitemap: https://bloopy.no/sitemap.xml

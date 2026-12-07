@@ -1,0 +1,16 @@
+node_modules
+dist
+dist-server
+.git
+.github
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+coverage
+.vscode
+.cursor
+# Ta med kortbilder i build-image (brukes av landing i prod).
+# Hvis dette ekskluderes, får vi 404/placholder i prod selv om det ser riktig ut lokalt.
+!public/cards/**

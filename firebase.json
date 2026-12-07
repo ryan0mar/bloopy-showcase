@@ -1,0 +1,43 @@
+{
+  "hosting": {
+    "public": "dist",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "rewrites": [
+      {
+        "source": "/api/**",
+        "run": {
+          "serviceId": "bloopy",
+          "region": "europe-north1"
+        }
+      },
+      {
+        "source": "/g/**",
+        "run": {
+          "serviceId": "bloopy",
+          "region": "europe-north1"
+        }
+      },
+      {
+        "source": "/cards/**",
+        "run": {
+          "serviceId": "bloopy",
+          "region": "europe-north1"
+        }
+      },
+      {
+        "source": "/healthz",
+        "run": {
+          "serviceId": "bloopy",
+          "region": "europe-north1"
+        }
+      },
+      {
+        "source": "**",
+        "run": {
+          "serviceId": "bloopy",
+          "region": "europe-north1"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream-50: #fffaf5;
+  --color-cream-100: #fff4ec;
+  --color-blush-50: #fff1ea;
+  --color-blush-100: #ffe4e0;
+  --color-blush-200: #ffd4cb;
+  --color-blush-400: #ff8a75;
+  --color-blush-500: #ff6b52;
+  --color-blush-600: #e8533a;
+  --color-ink-900: #1a1512;
+  --color-ink-700: #4a3f38;
+  --color-ink-500: #8a7c72;
+  --color-page-bg: #fffaf5;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-script: "Caveat", "Fraunces", ui-serif, cursive;
+}
+
+@layer base {
+  html {
+    min-height: 100%;
+    background: var(--color-page-bg);
+  }
+  body {
+    min-height: 100%;
+    /* Lys, nesten uniform bakgrunn — så top/bunn-overscroll og theme-color
+       matcher resten av siden. Subtil varm tone uten å bli rosa. */
+    background: var(--color-page-bg);
+    color: var(--color-ink-900);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #root { min-height: 100%; }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
+}
+
+@keyframes sendFade {
+  0%   { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes routePageIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.route-page-transition {
+  animation: routePageIn 300ms ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-page-transition {
+    animation: none;
+  }
+}
